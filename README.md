@@ -1,8 +1,26 @@
 from operator import itemgetter
 
-participants = []
-scores = {}
+participants = [
+    {"name": "Team A", "type": "Team", "players": [
+        "A_Player1", "A_Player2", "A_Player3", "A_Player4", "A_Player5"
+    ]},
+    {"name": "Team B", "type": "Team", "players": [
+        "B_Player1", "B_Player2", "B_Player3", "B_Player4", "B_Player5"
+    ]},
+    {"name": "Team C", "type": "Team", "players": [
+        "C_Player1", "C_Player2", "C_Player3", "C_Player4", "C_Player5"
+    ]},
+    {"name": "Team D", "type": "Team", "players": [
+        "D_Player1", "D_Player2", "D_Player3", "D_Player4", "D_Player5"
+    ]}
+]
 
+scores = {
+    "Team A": [0, 0, 0, 0, 0],
+    "Team B": [0, 0, 0, 0, 0],
+    "Team C": [0, 0, 0, 0, 0],
+    "Team D": [0, 0, 0, 0, 0]
+}
 
 points_system = {
     1: 10,
@@ -12,13 +30,13 @@ points_system = {
     5: 1
 }
 
+# Sports matches
 events = [
-    "Event 1",
-    "Event 2",
-    "Event 3",
-    "Event 4",
-    "Event 5"
-]
+    "Football Match",
+    "Basketball Match",
+    "Volleyball Match",
+    "Tennis Match",
+    "Badminton Match"
 
 def add_participant():
     print("\n=== ADD PARTICIPANT ===")
@@ -111,16 +129,18 @@ def display_rankings():
 
 def display_participants():
 
-    print("\n=== PARTICIPANTS ===")
+    print("\n=== TEAMS ===")
 
-    if len(participants) == 0:
-        print("No participants registered.")
+    for participant in participants:
 
-    else:
-        for participant in participants:
-            print(f"Name: {participant['name']}")
-            print(f"Type: {participant['type']}")
-            print("-------------------------")
+        print(f"\nTeam Name: {participant['name']}")
+        print(f"Type: {participant['type']}")
+
+        print("Players:")
+        for player in participant["players"]:
+            print(f" - {player}")
+
+        print("-------------------------")
 
 def search_participant():
 
